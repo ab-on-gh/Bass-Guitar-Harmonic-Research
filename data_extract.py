@@ -1,5 +1,4 @@
 """TODO:  
- - Find harmonic amplidudes when RMS energy drops below transient threshold (0.7)
  - Create new file iterate_save.py; save harmonic data for each sample"""
 
 import librosa
@@ -8,10 +7,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import soundfile as sf
 from scipy.signal import find_peaks
+from scipy.optimize import curve_fit
 from libf0.swipe import swipe
  
 
-audio_path = "/Users/ab-macbook/research/samples/e string (f#)/hammer#85.aif" # TODO: iterate through samples... 
+audio_path = "/Users/ab-macbook/research/samples/e string (f#)/tap #01.aif" # TODO: iterate through samples... 
 audio, sample_rate = librosa.load(audio_path, sr = None)
 
 print(f"Sample rate: {sample_rate}")
@@ -61,50 +61,24 @@ segment = audio[sample_start:sample_start + int(0.5 * sample_rate)]
 f0, times, strength = swipe(segment, Fs=sample_rate, H=240, F_min=35, F_max=150)
 
 f0 = np.median(f0[f0 > 0]) # validate 
+print("Fundamental: " + str(f0))
 
 harmonics = []
 
 for i in range(10):
     harmonics.append((i+1)*f0)
 
-print(harmonics)
 
-############# VISUALIZATION #############
+fft_spectrum_abs = np.abs(np.fft.rfft(segment))
+freq = np.fft.rfftfreq(segment.size, d=1./sample_rate)
 
-plt.figure(figsize=(12, 8))
-plt.subplot(2, 1, 1)
-# Waveform
+rel_amplitudes = []
 
-librosa.display.waveshow(audio, sr=sample_rate, alpha=0.7)
+for i in harmonics:
+    bin_idx = np.argmin(np.abs(freq - i)) # finds the bin that the target frequency falls in 
+    A = fft_spectrum_abs[bin_idx] 
+    rel_amplitudes.append(A)
 
-plt.axvline(x=t_end_time, color='blue', linestyle='--', alpha=0.7)
-plt.axvline(x=rms_max_time, color='blue', linestyle='--', alpha=0.7)
+rel_amplitudes /= rel_amplitudes[0]
 
-for t in onset_times:
-    plt.axvline(x=t, color='red', linestyle='--', alpha=0.7)
-
-plt.title('Waveform')
-plt.xlabel('Time')
-plt.ylabel('Amplitude')
-
-plt.subplot(2, 1, 2)
-# RMS
-
-plt.plot(np.arange(len(rms)), rms, color='blue')
-
-
-plt.axvline(x=rms_max_idx, color='blue', linestyle='--', alpha=0.7)
-plt.axvline(x=t_end_index, color='blue', linestyle='--', alpha=0.7)
-
-for t in onsets:
-    if t != rms_max_idx:
-        plt.axvline(x=t, color='red', linestyle='--', alpha=0.7)
-
-plt.title('RMS')
-plt.xlabel('Frame Index')
-plt.ylabel('RMS Amplitude')
-plt.grid(alpha=0.3)
-
-plt.tight_layout()
-plt.show()
-
+print("Amplitudes: ",rel_amplitudes)
