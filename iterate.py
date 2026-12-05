@@ -1,9 +1,61 @@
 """TODO: 
-    - Create iterator loop/logic
+    - Run iterator
+    - Upload CSV to github & share w/ GJT 
     """
 
+from pathlib import Path
+import numpy as np
+import pandas as pd
 from data_extract import extract_harmonics
 
-audio_path = "/Users/ab-macbook/research/samples/a string (b)/hammer #08.aif"
+SAMPLES_DIR = Path("/Users/ab-macbook/research/samples")
+OUTPUT_CSV = Path("/Users/ab-macbook/research/dataset.csv")
+AUDIO_EXTENSIONS = {".aif", ".aiff"}
+NUM_HARMONICS = 10
 
-extract_harmonics(audio_path, verbose = True)
+def collect_harmonics(samples_dir: Path, num_harmonics: int = 10) -> pd.DataFrame:
+    rows = []
+
+    for audio_path in sorted(samples_dir.rglob("*")):
+        if not audio_path.is_file() or audio_path.suffix.lower() not in AUDIO_EXTENSIONS:
+            continue
+
+        # Folder directly containing the audio file represents the playing technique
+        technique = audio_path.parent.name
+
+        try:
+            f0, rel_amplitudes = extract_harmonics(str(audio_path), verbose=False)
+            amps = np.asarray(rel_amplitudes, dtype=float).ravel()
+
+            # Pad with NaN if a file returns fewer than 10 harmonics, or slice to 10
+            padded = np.full(num_harmonics, np.nan, dtype=float)
+            count = min(len(amps), num_harmonics)
+            padded[:count] = amps[:count]
+
+            row = {
+                "technique": technique,
+                "file_name": audio_path.name,
+                "file_path": str(audio_path),
+                "f0": float(f0) if f0 is not None else np.nan,
+            }
+            for i in range(num_harmonics):
+                row[f"h{i + 1}"] = padded[i]
+
+            rows.append(row)
+
+        except Exception as exc:
+            print(f"Skipping {audio_path}: {exc}")
+
+    return pd.DataFrame(rows)
+
+
+if __name__ == "__main__":
+    if OUTPUT_CSV.exists():
+        answer = input(f"{OUTPUT_CSV.name} already exists. overwrite? (y/n): ").strip().lower()
+        if answer not in {"y", "yes"}:
+            print("Skipped saving. Existing file kept.")
+            raise SystemExit(0)
+
+    df = collect_harmonics(SAMPLES_DIR, NUM_HARMONICS)
+    df.to_csv(OUTPUT_CSV, index=False)
+    print(f"Saved {len(df)} rows to {OUTPUT_CSV}")
