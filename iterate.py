@@ -1,7 +1,4 @@
-"""TODO: 
-    - Run iterator
-    - Upload CSV to github & share w/ GJT 
-    """
+"""TODO:  NONE"""
 
 from pathlib import Path
 import numpy as np
@@ -17,13 +14,14 @@ NUM_HARMONICS = 10
 def collect_harmonics(samples_dir: Path, num_harmonics: int = 10) -> pd.DataFrame:
     rows = []
 
-    for audio_path in sorted(samples_dir.rglob("*")):
-        if not audio_path.is_file() or audio_path.suffix.lower() not in AUDIO_EXTENSIONS:
-            continue
+    audio_files = [
+        p for p in sorted(samples_dir.rglob("*"))
+        if p.is_file() and p.suffix.lower() in AUDIO_EXTENSIONS
+    ]
 
-        # Folder directly containing the audio file represents the playing technique
-        for audio_path in tqdm(audio_files, desc="Extracting harmonics", unit="file"):
-            technique = audio_path.parent.name
+    # Folder directly containing the audio file represents the playing technique
+    for audio_path in tqdm(audio_files, desc="Extracting harmonics", unit="file"):
+        technique = audio_path.parent.name
 
         try:
             f0, rel_amplitudes = extract_harmonics(str(audio_path), verbose=False)
