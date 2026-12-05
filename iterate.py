@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from data_extract import extract_harmonics
+from tqdm import tqdm
 
 SAMPLES_DIR = Path("/Users/ab-macbook/research/samples")
 OUTPUT_CSV = Path("/Users/ab-macbook/research/dataset.csv")
@@ -21,7 +22,8 @@ def collect_harmonics(samples_dir: Path, num_harmonics: int = 10) -> pd.DataFram
             continue
 
         # Folder directly containing the audio file represents the playing technique
-        technique = audio_path.parent.name
+        for audio_path in tqdm(audio_files, desc="Extracting harmonics", unit="file"):
+            technique = audio_path.parent.name
 
         try:
             f0, rel_amplitudes = extract_harmonics(str(audio_path), verbose=False)
@@ -44,7 +46,7 @@ def collect_harmonics(samples_dir: Path, num_harmonics: int = 10) -> pd.DataFram
             rows.append(row)
 
         except Exception as exc:
-            print(f"Skipping {audio_path}: {exc}")
+            tqdm.write(f"Skipping {audio_path}: {exc}")
 
     return pd.DataFrame(rows)
 
