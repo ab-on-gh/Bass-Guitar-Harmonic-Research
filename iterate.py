@@ -5,11 +5,18 @@ import numpy as np
 import pandas as pd
 from data_extract import extract_harmonics
 from tqdm import tqdm
+import re
 
 SAMPLES_DIR = Path("/Users/ab-macbook/research/samples")
 OUTPUT_CSV = Path("/Users/ab-macbook/research/dataset.csv")
 AUDIO_EXTENSIONS = {".aif", ".aiff"}
 NUM_HARMONICS = 10
+
+def parse_technique(audio_path: Path) -> str:
+    # Take everything before '#' (or trailing digits/spaces), e.g., "hammer #01" -> "hammer"
+    base = audio_path.stem.split("#", 1)[0].strip()
+    base = re.sub(r"\s+\d+$", "", base).strip()
+    return base.lower() if base else audio_path.parent.name
 
 def collect_harmonics(samples_dir: Path, num_harmonics: int = 10) -> pd.DataFrame:
     rows = []
@@ -21,7 +28,7 @@ def collect_harmonics(samples_dir: Path, num_harmonics: int = 10) -> pd.DataFram
 
     # Folder directly containing the audio file represents the playing technique
     for audio_path in tqdm(audio_files, desc="Extracting harmonics", unit="file"):
-        technique = audio_path.parent.name
+        technique = parse_technique(audio_path)
 
         try:
             f0, rel_amplitudes = extract_harmonics(str(audio_path), verbose=False)
@@ -34,6 +41,7 @@ def collect_harmonics(samples_dir: Path, num_harmonics: int = 10) -> pd.DataFram
 
             row = {
                 "technique": technique,
+                "folder": audio_path.parent.name,
                 "file_name": audio_path.name,
                 "file_path": str(audio_path),
                 "f0": float(f0) if f0 is not None else np.nan,
