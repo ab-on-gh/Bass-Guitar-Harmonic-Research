@@ -1,4 +1,9 @@
 """TODO: 
     - Create iterator loop/logic
-    - Use data_extract to loop
     """
+
+from data_extract import extract_harmonics
+
+audio_path = "/Users/ab-macbook/research/samples/a string (b)/hammer #08.aif"
+
+extract_harmonics(audio_path, verbose = True)

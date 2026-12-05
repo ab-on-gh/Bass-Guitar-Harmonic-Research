@@ -54,8 +54,8 @@ def extract_harmonics(audio_path, verbose=False):
 
     if verbose:
         print(f"Sample rate: {sample_rate}")
-            if "hammer" in audio_path:
-                print("substring found!")
+        if "hammer" in audio_path:
+            print("substring found!")
         print("Fundamental: " + str(f0))
         print("Amplitudes: ",rel_amplitudes)
 
