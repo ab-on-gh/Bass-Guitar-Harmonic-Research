@@ -15,7 +15,7 @@ Contains code, graphs, documentation of methodology.
 - All right-hand techniques were executed in the same spot (above the first pickup).
 - Samples were all taken in quiet & controlled noise environments
 - Bridge & neck pickups were equally mixed
-- Audio files were recorded using a direct input setup with standard gain settings and saved as .aiff files.
+- Audio files were recorded using a direct input setup with standard gain settings and saved as `.aiff` / `.aif` files.
 - The sample rate for all recordings was 48 kHz.
 - Logic Pro was the DAW used to record the samples.
 - Samples were taken on the second fret of each string.
