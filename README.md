@@ -1,7 +1,9 @@
 ## Bass Harmonic Extraction, Plotting, Analysis (Research Repo)
 
 #### About
-Research pipeline for extracting the fundamental frequency & relative amplitudes of the first 10 harmonics of recorded samples on the electric bass guitar. Contains code, graphs, documentation of methodology.
+Research pipeline for extracting the fundamental frequency & relative amplitudes of the first 10 harmonics of recorded samples on the electric bass guitar. 
+
+Contains code, graphs, documentation of methodology.
 
 ### Methodology
 
