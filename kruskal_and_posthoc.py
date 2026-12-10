@@ -1,4 +1,4 @@
-"""TODO: SAVE RESULTS TO A READABLE RESULT & NESTED DICTIONARY TO GITHUB"""
+"""TODO: SAVE RESULTS TO A READABLE RESULT & NESTED DICTIONARY TO GITHUB, add effect sizes"""
 
 import pandas as pd
 from scipy import stats
