@@ -37,6 +37,7 @@ Contains code, graphs, CSVs, documentation of methodology.
 - Kruskal-Wallis evaluates based on rank variance & is widely used for non-normal data.
 - Each harmonic is compared individually.
 - Dunn's post-hoc test is used to determine which group pairs differ significantly on a given harmonic.
+- Pickled dictionaries for results of Kruskal-Wallis test and Dunn's post-hoc are under `kw_dunn`
 
 #### Neural Classifier:
 - How it works: classifier is given the (one-hot-encoded) string, fundamental frequency, harmonics h2-h10 from a sample, and predicts which technique was used for that sample.
