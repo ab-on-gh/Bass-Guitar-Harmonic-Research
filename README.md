@@ -25,3 +25,9 @@ Contains code, graphs, documentation of methodology.
 - RMS = effective amplitude: Over a window (`frame_length=2400`, `hop_length=240`), RMS is the steady amplitude that gives the same average power as the fluctuating signal—less sensitive to single-sample spikes/clicks than raw peaks.
 - Mean square is proportional to power
 - Thus, threshold of 0.7 approximates 1/√2 (~0.707), marking where power drops to 49% (roughly half) of its peak.
+
+#### Why Kruskal-Wallis over ANOVA?:
+- Relative harmonics are heavily skewed towards smaller values; in other words, the data is not normally distributed.
+- Kruskal-Wallis evaluates based on rank variance & is widely used for non-normal data.
+- Each harmonic is compared individually.
+- Dunn's post-hoc test is used to determine which feature pairs differ significantly on a given harmonic.
