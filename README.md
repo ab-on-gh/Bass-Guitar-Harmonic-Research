@@ -38,6 +38,7 @@ Contains code, graphs, CSVs, documentation of methodology.
 - Each harmonic is compared individually.
 - Dunn's post-hoc test is used to determine which group pairs differ significantly on a given harmonic.
 - Pickled dictionaries for results of Kruskal-Wallis test and Dunn's post-hoc are under `kw_dunn`
+- In addition, the CSVs for Dunn's post-hoc test specifically for string-technique variance are available in the same folder.
 
 #### Neural Classifier:
 - How it works: classifier is given the (one-hot-encoded) string, fundamental frequency, harmonics h2-h10 from a sample, and predicts which technique was used for that sample.
