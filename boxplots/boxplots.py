@@ -11,7 +11,7 @@ def draw_harmonic_boxplot(ax, sub_df: pd.DataFrame, box_color: str):
     bp = ax.boxplot(data_per_harmonic, tick_labels=harmonics, widths=0.55, flierprops={"marker": "x", "markersize": 5, "markeredgecolor": "#333333", "alpha": 0.7})
 
     ax.set_xlabel("Harmonic")
-    ax.set_ylabel("Value")
+    ax.set_ylabel("Relative Amplitude")
     ax.grid(axis="y", linestyle=":", alpha=0.6)
     ax.set_axisbelow(True)
 
@@ -44,12 +44,12 @@ for tech, grp in df.groupby("technique", dropna=True):
     draw_harmonic_boxplot(ax, grp, box_color="#4C72B0")
     ax.set_title(title)
     fig.tight_layout()
-    # plt.savefig(title)
+    plt.savefig(title)
     # plt.show()
     tech_quartile.append(compute_quartiles(grp, "technique", str(tech)))
 
 tq_df = pd.concat(tech_quartile, ignore_index=True)
-tq_df.to_csv("Pooled Technique Quartiles.csv")
+# tq_df.to_csv("Pooled Technique Quartiles.csv")
 
 string_quartile = []
 
@@ -60,12 +60,12 @@ for string, grp in df.groupby("string (note)", dropna=True):
     draw_harmonic_boxplot(ax, grp, box_color="#55A868")
     ax.set_title(title)
     fig.tight_layout()
-    # plt.savefig(title)
+    plt.savefig(title)
     # plt.show()
     string_quartile.append(compute_quartiles(grp, "string", str(string)))
 
 sq_df = pd.concat(string_quartile, ignore_index=True)
-sq_df.to_csv("Pooled String Quartiles.csv")
+# sq_df.to_csv("Pooled String Quartiles.csv")
 
 specific_quartile = []
 
@@ -76,9 +76,9 @@ for (string, tech), grp in df.groupby(["string (note)", "technique"], dropna=Tru
     draw_harmonic_boxplot(ax, grp, box_color="#C44E52")
     ax.set_title(title)
     fig.tight_layout()
-    # plt.savefig(title)
+    plt.savefig(title)
     # plt.show()
     specific_quartile.append(compute_quartiles(grp, "string x technique", f"{string} | {tech}"))
 
 spq_df = pd.concat(specific_quartile, ignore_index=True)
-spq_df.to_csv("Specific String-Technique Quartiles.csv")
+# spq_df.to_csv("Specific String-Technique Quartiles.csv")
