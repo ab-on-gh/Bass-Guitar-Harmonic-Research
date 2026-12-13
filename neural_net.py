@@ -13,7 +13,6 @@ clean_df = df.dropna(subset=["technique", "string (note)", "f0", *harmonics]).re
 technique_names = sorted(clean_df["technique"].unique())
 
 lbl_to_id = {name: i for i, name in enumerate(technique_names)}
-id_to_lbl = {i: name for name, i in lbl_to_id.items()}
 
 string_dummies = pd.get_dummies(clean_df["string (note)"], prefix="string", dtype=np.float32) # one-hot encode the string
 features_df = pd.concat([clean_df[harmonics], clean_df[["f0"]], string_dummies], axis=1)
