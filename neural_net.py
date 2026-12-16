@@ -52,7 +52,7 @@ confusion_matrix = tf.math.confusion_matrix(
     num_classes=len(technique_names)
 )
 
-# SAVING INFO & GRAPHS
+# SAVING INFO 
 confusion_matrix_df = pd.DataFrame(confusion_matrix, index=technique_names, columns=technique_names)
 metrics = {
     "confusion matrix": confusion_matrix,
