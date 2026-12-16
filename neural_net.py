@@ -1,9 +1,7 @@
 import numpy as np 
 import pandas as pd
 import tensorflow as tf
-import matplotlib.pyplot as plt
 import pickle
-from sklearn.metrics import ConfusionMatrixDisplay
 
 # DATA PROCESSING, create TRAINING and TESTING datasets
 df = pd.read_csv("~/research/dataset.csv")
@@ -69,15 +67,5 @@ metrics = {
 
 print(f"Test loss: {loss}, test accuracy: {accuracy}")
 
-disp = ConfusionMatrixDisplay(
-    confusion_matrix=confusion_matrix_df.to_numpy(),
-    display_labels=confusion_matrix_df.index,
-)
-print(confusion_matrix)
-disp.plot(xticks_rotation=45)
-plt.show()
-
 input("Save?")
 pickle.dump(metrics, open('metrics.pkl', 'wb'))
-disp.plot(xticks_rotation=45)
-plt.savefig("confusion_matrix.png")
